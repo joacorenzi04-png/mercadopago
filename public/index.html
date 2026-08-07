@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan de contenido de 30 días</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,340;9..144,480;9..144,600&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F3F0E8;
+    --paper-raised:#EBE7DC;
+    --ink:#211F1C;
+    --ink-soft:#57534B;
+    --line:#D9D3C4;
+    --teal:#1F4B4C;
+    --teal-deep:#153536;
+    --mustard:#B5793A;
+    --max:1080px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 32px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--teal);
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{content:""; width:16px; height:1px; background:var(--teal);}
+  h1,h2,h3{font-family:'Fraunces', serif; font-weight:480; letter-spacing:-0.01em; color:var(--ink);}
+  a{color:inherit;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:40;
+    background:rgba(243,240,232,0.88);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{
+    height:64px; display:flex; align-items:center; justify-content:space-between;
+  }
+  .brand{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:14px; font-weight:500; letter-spacing:0.02em;
+  }
+  .brand span{color:var(--teal);}
+  .nav-cta{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    padding:9px 18px;
+    background:var(--ink);
+    color:var(--paper);
+    text-decoration:none;
+    border-radius:2px;
+  }
+
+  /* ---------- HERO ---------- */
+  header.hero{padding:64px 0 72px;}
+  .hero-grid{
+    display:grid; grid-template-columns:0.9fr 1fr; gap:72px; align-items:center;
+  }
+
+  /* product photo column */
+  .product-media{
+    position:relative;
+    display:flex; align-items:center; justify-content:center;
+    padding:36px;
+  }
+  .product-media::before{
+    content:"";
+    position:absolute; inset:0;
+    background:radial-gradient(ellipse at 50% 55%, var(--paper-raised) 0%, transparent 68%);
+  }
+  .product-media img{
+    position:relative;
+    max-width:100%;
+    width:340px;
+    filter:drop-shadow(0 28px 34px rgba(33,31,28,0.22));
+  }
+
+  /* product info column */
+  .product-info .eyebrow{margin-bottom:18px;}
+  .product-info h1{
+    font-size:clamp(28px, 3.2vw, 40px);
+    line-height:1.12;
+    margin-bottom:16px;
+  }
+  .product-info p.lead{
+    font-size:16.5px; color:var(--ink-soft); max-width:44ch; margin-bottom:26px;
+  }
+  .feature-list{list-style:none; margin-bottom:28px;}
+  .feature-list li{
+    font-size:15px; color:var(--ink); padding:9px 0;
+    border-top:1px solid var(--line);
+    display:flex; gap:10px;
+  }
+  .feature-list li:last-child{border-bottom:1px solid var(--line);}
+  .feature-list li::before{content:"✓"; color:var(--teal); font-weight:600;}
+
+  .buy-box{
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:26px 28px;
+    max-width:420px;
+  }
+  .buy-box .price-row{
+    display:flex; align-items:baseline; gap:10px; margin-bottom:4px;
+  }
+  .buy-box .price{
+    font-family:'Fraunces', serif; font-size:30px; font-weight:600;
+  }
+  .buy-box .format{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--ink-soft);
+    letter-spacing:0.04em; margin-bottom:18px;
+  }
+  .btn-primary{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:14.5px;
+    background:var(--teal);
+    color:var(--paper);
+    padding:16px 26px;
+    text-decoration:none;
+    border-radius:2px;
+    display:block;
+    text-align:center;
+    width:100%;
+    transition:background .15s ease;
+  }
+  .btn-primary:hover{background:var(--teal-deep);}
+  .cta-note{font-size:13px; color:var(--ink-soft); margin-top:14px; text-align:center;}
+
+  section{padding:80px 0;}
+  section.tight{padding:56px 0;}
+  .rule{border-top:1px solid var(--line);}
+
+  /* ---------- PROBLEMA ---------- */
+  .problema .wrap{max-width:760px;}
+  .problema p{font-size:19px; color:var(--ink-soft); line-height:1.7;}
+  .problema strong{color:var(--ink); font-weight:600;}
+
+  /* ---------- COMO FUNCIONA ---------- */
+  .steps{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:40px; margin-top:48px;
+  }
+  .step .num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px; color:var(--mustard); letter-spacing:0.05em;
+  }
+  .step h3{font-size:23px; margin:12px 0 10px; font-weight:480;}
+  .step p{color:var(--ink-soft); font-size:15.5px;}
+
+  /* ---------- DEMO CARD ---------- */
+  .demo-intro{max-width:640px; margin-bottom:40px;}
+  .card{
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:40px;
+    max-width:640px;
+  }
+  .card .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; letter-spacing:0.1em; color:var(--teal);
+  }
+  .card h3{font-size:26px; margin:10px 0 22px;}
+  .card .field{margin-bottom:20px;}
+  .card .field .label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px; letter-spacing:0.06em; text-transform:uppercase;
+    color:var(--ink-soft); margin-bottom:6px;
+  }
+  .card .field .value{font-size:15.5px;}
+  .card ol{padding-left:20px; font-size:15px; color:var(--ink);}
+  .card ol li{margin-bottom:4px;}
+  .card .checks{list-style:none; font-size:14.5px; color:var(--ink-soft); margin-top:6px;}
+  .card .checks li{margin-bottom:4px;}
+  .card .checks li::before{content:"✓ "; color:var(--teal); font-weight:600;}
+
+  /* ---------- NO ES ---------- */
+  .noes{
+    background:var(--ink);
+    color:var(--paper);
+  }
+  .noes h2{color:var(--paper);}
+  .noes .grid2{
+    display:grid; grid-template-columns:1fr 1fr; gap:48px; margin-top:44px;
+  }
+  .noes .col .eyebrow2{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.1em;
+    color:var(--mustard); text-transform:uppercase; display:block; margin-bottom:16px;
+  }
+  .noes ul{list-style:none;}
+  .noes li{
+    padding:12px 0; border-top:1px solid rgba(243,240,232,0.14);
+    font-size:16px; color:#D8D4C9;
+  }
+  .noes li:last-child{border-bottom:1px solid rgba(243,240,232,0.14);}
+
+  /* ---------- PARA QUIEN ---------- */
+  .para-quien .grid2{
+    display:grid; grid-template-columns:1fr 1fr; gap:48px; margin-top:44px;
+  }
+  .para-quien .col{border-left:2px solid var(--line); padding-left:24px;}
+  .para-quien .col.si{border-left-color:var(--teal);}
+  .para-quien .col h4{
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px; letter-spacing:0.08em;
+    text-transform:uppercase; margin-bottom:16px; color:var(--ink-soft);
+  }
+  .para-quien .col.si h4{color:var(--teal);}
+  .para-quien ul{list-style:none;}
+  .para-quien li{font-size:15.5px; margin-bottom:12px; color:var(--ink-soft);}
+
+  /* ---------- CTA FINAL ---------- */
+  .final{
+    text-align:center;
+    padding:96px 0 100px;
+  }
+  .final h2{font-size:clamp(28px,3.6vw,42px); max-width:20ch; margin:0 auto 18px;}
+  .final p{color:var(--ink-soft); max-width:48ch; margin:0 auto 36px; font-size:16.5px;}
+
+  footer{
+    border-top:1px solid var(--line);
+    padding:32px 0;
+  }
+  footer .wrap{
+    display:flex; justify-content:space-between; align-items:center;
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--ink-soft);
+  }
+
+  @media (max-width:820px){
+    .hero-grid{grid-template-columns:1fr; gap:44px;}
+    .daygrid{max-width:280px; margin:0 auto;}
+    .steps{grid-template-columns:1fr; gap:32px;}
+    .noes .grid2, .para-quien .grid2{grid-template-columns:1fr; gap:32px;}
+    section{padding:56px 0;}
+  }
+
+  /* ---------- BOTÓN DE COMPRA (estado de carga / error) ---------- */
+  .btn-primary[disabled]{opacity:0.6; cursor:wait;}
+  .buy-error{
+    display:none;
+    font-size:13.5px; color:#8a3b2f;
+    background:#F6E4DE; border:1px solid #E4B9AC; border-radius:3px;
+    padding:10px 12px; margin-top:12px;
+  }
+  .buy-error.show{display:block;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap" style="justify-content:flex-end;">
+    <a class="nav-cta" href="#final">Comprar</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div class="product-media">
+      <img src="book-cover.png" alt="Plan de contenido de 30 días — edición digital">
+    </div>
+    <div class="product-info">
+      <span class="eyebrow">Plan de contenido · 30 días</span>
+      <h1>Sabé exactamente qué publicar los próximos 30 días.</h1>
+      <p class="lead">Sin fórmulas mágicas. Sin promesas de viralidad. Un sistema simple para dejar de improvisar en redes y ejecutar, día por día, sin pensar qué hacer.</p>
+      <ul class="feature-list">
+        <li>Ficha inicial + plan de 30 días personalizado</li>
+        <li>Cada día con guion, texto y prompt listos</li>
+        <li>Formato digital, acceso inmediato</li>
+      </ul>
+      <div class="buy-box" id="final">
+        <div class="price-row">
+          <span class="price">$20.000</span>
+        </div>
+        <div class="format">PDF · descarga inmediata</div>
+        <a class="btn-primary" href="#" id="openCheckout">Comprar</a>
+        <div class="buy-error" id="buyError"></div>
+        <div class="cta-note">Pago único · sin suscripción · pagás en Mercado Pago</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="problema rule">
+  <div class="wrap">
+    <p>Sabés que tenés que estar en redes. Pero abrís Instagram, no sabés qué publicar, y se pasa el día. Publicás dos semanas seguidas y después un mes de silencio. <strong>El problema no es falta de ideas — es falta de un criterio.</strong> No querés pagar una agencia, ni tampoco sentís que sea "para vos". Solo querés dejar de improvisar cada vez que abrís la app.</p>
+  </div>
+</section>
+
+<section class="rule">
+  <div class="wrap">
+    <span class="eyebrow">Cómo funciona</span>
+    <div class="steps">
+      <div class="step">
+        <div class="num">01</div>
+        <h3>Contás tu negocio</h3>
+        <p>Unas preguntas simples — lo que ya sabés, dicho con tus palabras. Nada de teoría de marketing.</p>
+      </div>
+      <div class="step">
+        <div class="num">02</div>
+        <h3>Recibís el plan</h3>
+        <p>30 días armados a partir de tus respuestas: qué contar, en qué orden y por qué cada día.</p>
+      </div>
+      <div class="step">
+        <div class="num">03</div>
+        <h3>Ejecutás</h3>
+        <p>Cada día ya viene resuelto — qué grabar, qué escribir, qué evitar. Abrís, leés dos minutos, publicás.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rule">
+  <div class="wrap">
+    <span class="eyebrow">Así es un día real</span>
+    <div class="demo-intro">
+      <h2 style="font-size:30px; margin-top:14px;">No son ideas. Son consignas listas para ejecutar.</h2>
+    </div>
+    <div class="card">
+      <div class="tag">Día 01</div>
+      <h3>El negocio tal cual es</h3>
+      <div class="field">
+        <div class="label">Qué vas a publicar</div>
+        <div class="value">Un video corto mostrando el lugar donde trabajás, tal como está hoy.</div>
+      </div>
+      <div class="field">
+        <div class="label">Grabá esto</div>
+        <ol>
+          <li>Celular en formato vertical.</li>
+          <li>Parate donde empezaría un cliente si llegara ahora.</li>
+          <li>Caminá despacio, sin hablar, unos 15 segundos.</li>
+        </ol>
+      </div>
+      <div class="field">
+        <div class="label">Publicalo así</div>
+        <ul class="checks">
+          <li>Sin filtros ni transiciones</li>
+          <li>Sin buscar el momento perfecto</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="noes">
+  <div class="wrap">
+    <span class="eyebrow" style="color:var(--mustard);">Para ser honestos</span>
+    <h2 style="margin-top:14px; font-size:32px;">Lo que este plan no promete.</h2>
+    <div class="grid2">
+      <div class="col">
+        <span class="eyebrow2">No es</span>
+        <ul>
+          <li>Un curso de marketing</li>
+          <li>Una promesa de más ventas</li>
+          <li>Una fórmula de viralidad</li>
+        </ul>
+      </div>
+      <div class="col">
+        <span class="eyebrow2">Sí es</span>
+        <ul>
+          <li>Un camino claro, día por día</li>
+          <li>Contenido pensado para tu negocio real</li>
+          <li>Algo que se ejecuta, no que se estudia</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="para-quien rule">
+  <div class="wrap">
+    <span class="eyebrow">Para quién es</span>
+    <div class="grid2">
+      <div class="col si">
+        <h4>Es para vos si</h4>
+        <ul>
+          <li>Tenés un negocio chico y sabés que deberías estar más activo en redes.</li>
+          <li>No querés (o no podés) contratar una agencia.</li>
+          <li>Preferís seguir un camino claro antes que improvisar solo.</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h4>No es para vos si</h4>
+        <ul>
+          <li>Ya tenés un equipo de marketing armado.</li>
+          <li>Buscás una estrategia de pauta paga o resultados garantizados.</li>
+          <li>Esperás fórmulas mágicas de crecimiento.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final rule">
+  <div class="wrap">
+    <span class="eyebrow" style="justify-content:center;">Empezá cuando quieras</span>
+    <h2 style="margin-top:18px;">30 días de contenido, listos para ejecutar.</h2>
+    <p>Respondés unas preguntas sobre tu negocio y te llevás el plan completo. Sin vueltas, sin letra chica.</p>
+    <a class="btn-primary" href="#" style="font-size:15px; padding:17px 34px; display:inline-block; width:auto;" onclick="document.getElementById('openCheckout').click(); return false;">Comprar</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Plan de contenido · 30 días</span>
+    <span>Documento digital</span>
+  </div>
+</footer>
+
+<script>
+  // Comprar de verdad: le pedimos al backend que cree la preferencia de pago
+  // en Mercado Pago y mandamos al comprador a pagar ahí. La descarga se
+  // habilita después, en success.html, solo si Mercado Pago confirma el pago.
+  async function comprarAhora(e){
+    e.preventDefault();
+    const btn = e.currentTarget;
+    const errorBox = document.getElementById('buyError');
+    errorBox.classList.remove('show');
+    errorBox.textContent = '';
+
+    const originalText = btn.textContent;
+    btn.setAttribute('disabled', 'true');
+    btn.textContent = 'Redirigiendo a Mercado Pago…';
+
+    try{
+      const res = await fetch('/api/create-preference', { method: 'POST' });
+      const data = await res.json();
+
+      if(!res.ok || !data.init_point){
+        throw new Error(data.error || 'No se pudo iniciar el pago');
+      }
+
+      window.location.href = data.init_point;
+    }catch(err){
+      errorBox.textContent = 'No pudimos iniciar el pago. Probá de nuevo en un momento.';
+      errorBox.classList.add('show');
+      btn.removeAttribute('disabled');
+      btn.textContent = originalText;
+    }
+  }
+
+  document.querySelectorAll('#openCheckout, .nav-cta, .final .btn-primary').forEach(btn=>{
+    btn.addEventListener('click', comprarAhora);
+  });
+</script>
+
+</body>
+</html>

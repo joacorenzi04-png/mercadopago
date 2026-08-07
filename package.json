@@ -1,0 +1,9 @@
+{
+  "name": "plan-contenido-checkout",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Landing + checkout real con Mercado Pago para el Plan de contenido de 30 días",
+  "dependencies": {
+    "mercadopago": "^2.0.9"
+  }
+}
